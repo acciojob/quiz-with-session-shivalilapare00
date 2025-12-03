@@ -1,5 +1,32 @@
 //your JS code here.
+let userAnswers = JSON.parse(sessionStorage.getItem("progress")) || {};
+const questionsElement = document.getElementById("questions");
+const scoreElement = document.getElementById("score");
 
+// Save progress when user selects an answer
+function saveProgress(index, answer) {
+  userAnswers[index] = answer;
+  sessionStorage.setItem("progress", JSON.stringify(userAnswers));
+}
+
+// Submit quiz and calculate score
+function submitQuiz() {
+  let score = 0;
+
+  for (let i = 0; i < questions.length; i++) {
+    if (userAnswers[i] === questions[i].answer) {
+      score++;
+    }
+  }
+
+  scoreElement.textContent = `Your score is ${score} out of 5.`;
+  localStorage.setItem("score", score);
+}
+
+// Show saved score if exists
+if (localStorage.getItem("score")) {
+  scoreElement.textContent = `Your score is ${localStorage.getItem("score")} out of 5.`;
+}
 // Do not change code below this line
 // This code will just display the questions to the screen
 const questions = [
